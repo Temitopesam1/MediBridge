@@ -58,13 +58,15 @@ export async function seed() {
 
   const today = new Date().toISOString().slice(0, 10);
   const day = (n) => new Date(Date.parse(today) - n * 86_400_000).toISOString().slice(0, 10);
-  const [amlodipine, vitaminD] = await Medication.create([
+  const [amlodipine, vitaminD, drops] = await Medication.create([
     { patient: ada, prescribedBy: amara, name: 'Amlodipine', dose: '5 mg', form: 'Tablet', instructions: 'With water, at the same time each day', times: ['08:00'], startDate: day(21), unitsLeft: 9 },
     { patient: ada, name: 'Vitamin D', dose: '1 tablet', form: 'Tablet', instructions: 'With food', times: ['13:00'], startDate: day(30), unitsLeft: 42 },
     { patient: ada, name: 'Eye drops', dose: '1 drop in each eye', form: 'Drops', instructions: 'Wash your hands first', times: ['09:00', '21:00'], startDate: day(10) },
   ], { ordered: true });
   await Dose.create([1, 2, 3, 4, 5, 6].flatMap((n) => [
     { medication: amlodipine, patient: ada, date: day(n), time: '08:00', status: 'taken' },
+    { medication: drops, patient: ada, date: day(n), time: '09:00', status: 'taken' },
+    ...(n % 2 ? [{ medication: drops, patient: ada, date: day(n), time: '21:00', status: 'taken' }] : []),
     ...(n === 3 ? [] : [{ medication: vitaminD, patient: ada, date: day(n), time: '13:00', status: 'taken' }]),
   ]));
 

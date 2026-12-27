@@ -1,7 +1,7 @@
 // Live messages, presence, and introductions between the two ends of a video call.
 // Audio and video travel directly between the two people; only call set-up and captions pass through here.
 import { Server } from 'socket.io';
-import { Message } from './models.js';
+import { Conversation, Message } from './models.js';
 import { conversationFor, otherSide } from './care.js';
 import { sameOrigin, userFromCookie } from './auth.js';
 import { message as messageView } from './views.js';
@@ -22,6 +22,13 @@ export async function deliver(conversation, data) {
   const payload = messageView(message);
   io?.to(room(conversation.patient)).to(room(conversation.doctor)).emit('message', payload);
   return payload;
+}
+
+// Tells the people someone talks to when they come online or leave.
+async function announce(user) {
+  const side = user.role === 'doctor' ? 'patient' : 'doctor';
+  const others = await Conversation.distinct(side, { [user.role]: user._id });
+  if (others.length) io.to(others.map(room)).emit('presence', { userId: String(user._id), online: isOnline(user._id) });
 }
 
 async function finishCall(id, reason) {
@@ -55,7 +62,10 @@ export function attachRealtime(server) {
   io.on('connection', (socket) => {
     const { user } = socket.data;
     const me = String(user._id);
+    const wasOnline = isOnline(me);
     socket.join(room(me));
+    const talks = ['patient', 'doctor'].includes(user.role);
+    if (talks && !wasOnline) announce(user).catch(console.error);
 
     // Each handler replies with { ok } or { error }, so one bad message never takes the server down.
     const on = (event, handler) => socket.on(event, async (payload, ack) => {
@@ -122,6 +132,7 @@ export function attachRealtime(server) {
     }));
 
     socket.on('disconnect', () => {
+      if (talks && !isOnline(me)) announce(user).catch(console.error);
       for (const [id, call] of calls) {
         const wasInCall = [call.caller, call.callee].includes(socket.id);
         if (wasInCall) finishCall(id, 'lost').catch(console.error);

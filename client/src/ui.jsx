@@ -101,8 +101,9 @@ export function useForm(initial, submit) {
   const onSubmit = async (e) => {
     e?.preventDefault();
     if (busy) return;
+    const pressed = e?.nativeEvent?.submitter?.value; // Which button was used, for forms with two.
     setBusy(true); setMessage(''); setErrors({});
-    try { await submit(values); } catch (err) { fail(err.message, err.fields); } finally { setBusy(false); }
+    try { await submit(values, pressed); } catch (err) { fail(err.message, err.fields); } finally { setBusy(false); }
   };
   const field = (key) => ({ name: key, value: values[key] ?? '', onChange: (v) => set(key, v), error: errors[key] });
   return { values, set, setValues, errors, message, busy, field, fail, setMessage, form: { ref: formRef, onSubmit, noValidate: true } };

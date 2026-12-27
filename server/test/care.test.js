@@ -81,6 +81,20 @@ test('chat is delivered live, kept, and private', async () => {
   s.close();
 });
 
+test('people see when the other side comes online and leaves', async () => {
+  const d = await approvedDoctor();
+  const p = await register('patient');
+  await p.post('/api/conversations').send({ doctorId: d.user.id }).expect(201);
+  const ps = await socket(p);
+  const arrived = next(ps, 'presence');
+  const ds = await socket(d);
+  assert.deepEqual(await arrived, { userId: d.user.id, online: true });
+  const left = next(ps, 'presence');
+  ds.close();
+  assert.equal((await left).online, false);
+  ps.close();
+});
+
 test('files are typed by their contents and stay private', async () => {
   const d = await approvedDoctor();
   const [p, nosy] = [await register('patient'), await register('patient')];

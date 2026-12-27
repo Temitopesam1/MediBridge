@@ -14,7 +14,7 @@ export function ComfortProvider({ children }) {
   const [settings, setSettings] = useState(load);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    Object.assign(document.documentElement.dataset, settings);
+    window.applyComfort(settings);
     try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* Private browsing: lasts for this visit only. */ }
   }, [settings]);
   const set = useCallback((key, value) => setSettings((s) => ({ ...s, [key]: value })), []);
