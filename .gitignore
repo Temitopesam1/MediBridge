@@ -1,2 +1,14 @@
-.*
 node_modules
+dist
+coverage
+test-results
+playwright-report
+.DS_Store
+*.log
+
+# Secrets never belong in this repository
+.env
+.env.*
+!.env.example
+credentials*.json
+*service-account*.json
