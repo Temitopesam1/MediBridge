@@ -107,3 +107,31 @@ test('video call: both people see each other, share captions and chat', async ({
   await expect(patient.getByText(/Video call, 1 minute/).first()).toBeVisible();
   await Promise.all(contexts.map((c) => c.close()));
 });
+
+test('a page left open during an update still works', async ({ page }) => {
+  await page.goto('/');
+  // After an update, the files the open page would ask for no longer exist.
+  let missing = 0;
+  await page.route('**/assets/Articles-*.js', (route) => (missing++ ? route.continue() : route.fulfill({ status: 404 })));
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Articles' }).click();
+  await expect(page.getByRole('heading', { name: 'Health articles' })).toBeVisible();
+  expect(missing).toBeGreaterThan(1);
+});
+
+test('a page that cannot be fetched says so and offers another try', async ({ page }) => {
+  await page.goto('/');
+  await page.route('**/assets/Articles-*.js', (route) => route.abort());
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Articles' }).click();
+  await expect(page.getByRole('heading', { name: "This page didn't load" })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Doctors' }).click();
+  await expect(page.getByRole('heading', { name: 'Find a doctor' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Articles' }).click();
+  await expect(page.getByRole('heading', { name: "This page didn't load" })).toBeVisible();
+  await page.unroute('**/assets/Articles-*.js');
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'Health articles' })).toBeVisible();
+});
+
+test('a missing app file is reported as missing', async ({ request }) => {
+  expect((await request.get('/assets/gone.js')).status()).toBe(404);
+});

@@ -49,7 +49,7 @@ export function createApp({ loginLimit = 20 } = {}) {
   app.use('/api', api);
 
   if (existsSync(clientDir)) {
-    app.use('/assets', express.static(path.join(clientDir, 'assets'), { immutable: true, maxAge: '1y' }));
+    app.use('/assets', express.static(path.join(clientDir, 'assets'), { immutable: true, maxAge: '1y' }), (req, res) => res.sendStatus(404));
     app.use(express.static(clientDir, { index: false }));
     app.get('/{*path}', (req, res) => res.sendFile(path.join(clientDir, 'index.html')));
   }
