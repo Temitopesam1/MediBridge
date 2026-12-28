@@ -49,6 +49,7 @@ export function Layout({ children }) {
         <footer className="foot">
           <Logo />
           <p>MediBridge does not replace emergency care. In an emergency, call your local emergency number.</p>
+          <p>Photographs from Pexels. The people shown are not MediBridge doctors or patients.</p>
           <nav aria-label="Footer"><Link to="/join/doctor">For doctors</Link><Link to="/join/hospital">For hospitals</Link><Link to="/articles">Health articles</Link></nav>
         </footer>
       </div>
