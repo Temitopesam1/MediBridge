@@ -1,14 +1,21 @@
-import { ArrowRight, BookOpen, Captions, MessagesSquare, Pill, Stethoscope, Video } from 'lucide-react';
+import { ArrowRight, Captions, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ComfortControls, ReadPageButton } from '../comfort.jsx';
-import { DoctorPortrait, PatientPortrait } from '../portraits.jsx';
 import { Button, Page } from '../ui.jsx';
+import heroDoctor from '../photos/hero-doctor.webp';
+import heroPatient from '../photos/hero-patient.webp';
+import offerVideo from '../photos/offer-video.webp';
+import offerChat from '../photos/offer-chat.webp';
+import offerMedicine from '../photos/offer-medicine.webp';
+import offerRead from '../photos/offer-read.webp';
+import partnerDoctor from '../photos/partner-doctor.webp';
+import partnerHospital from '../photos/partner-hospital.webp';
 
 const OFFERS = [
-  [Video, 'See a doctor by video', 'Book a time that suits you and meet face to face from home.', '/doctors'],
-  [MessagesSquare, 'Or just type', 'Send messages, pictures and reports, and read the answers whenever you like.', '/doctors'],
-  [Pill, 'Keep track of medicine', 'See what to take today, get reminders, and know when to refill.', '/join/patient'],
-  [BookOpen, 'Read plain advice', 'Health articles from doctors, without the jargon. Every one can be read aloud.', '/articles'],
+  [offerVideo, 'See a doctor by video', 'Book a time that suits you and meet face to face from home.', '/doctors'],
+  [offerChat, 'Or just type', 'Send messages, pictures and reports, and read the answers whenever you like.', '/doctors'],
+  [offerMedicine, 'Keep track of medicine', 'See what to take today, get reminders, and know when to refill.', '/join/patient'],
+  [offerRead, 'Read plain advice', 'Health articles from doctors, without the jargon. Every one can be read aloud.', '/articles'],
 ];
 
 export default function Landing() {
@@ -24,8 +31,8 @@ export default function Landing() {
           <div className="row"><Button to="/join" className="btn-big">Get started</Button><Button to="/doctors" kind="outline" className="btn-big" icon={Stethoscope}>Find a doctor</Button></div>
         </div>
         <div className="hero-call" role="img" aria-label="Example of a video visit: the doctor's words appear as large captions on the screen.">
-          <div className="hero-face"><DoctorPortrait /></div>
-          <div className="hero-self"><PatientPortrait /></div>
+          <img className="hero-face" src={heroDoctor} alt="" width="900" height="1000" fetchPriority="high" />
+          <img className="hero-self" src={heroPatient} alt="" width="240" height="280" />
           <div className="hero-caption"><Captions aria-hidden="true" /><p>Your readings look much better. <mark>Keep taking one tablet each morning.</mark></p></div>
         </div>
       </section>
@@ -42,8 +49,8 @@ export default function Landing() {
       <section aria-labelledby="offer-title">
         <h2 id="offer-title">Everything in one place</h2>
         <ul className="offers">
-          {OFFERS.map(([Icon, title, text, to], i) => (
-            <li key={title} className={`offer tint-${i}`}><span className="arch-icon"><Icon aria-hidden="true" /></span><h3><Link to={to}>{title}</Link></h3><p>{text}</p></li>
+          {OFFERS.map(([photo, title, text, to], i) => (
+            <li key={title} className={`offer offer-photo tint-${i}`}><img src={photo} alt="" width="800" height="480" loading="lazy" /><h3><Link to={to}>{title}</Link></h3><p>{text}</p></li>
           ))}
         </ul>
       </section>
@@ -51,8 +58,8 @@ export default function Landing() {
       <section className="partners" aria-labelledby="partner-title">
         <h2 id="partner-title">For the people who give care</h2>
         <div>
-          <article><h3>Doctors</h3><p>Set your own hours, meet patients by video or chat, prescribe and write notes. We check your licence before patients can book you.</p><Button to="/join/doctor" kind="outline" icon={ArrowRight}>Join as a doctor</Button></article>
-          <article><h3>Hospitals and clinics</h3><p>List your hospital and its accessible facilities, and approve the doctors who work with you.</p><Button to="/join/hospital" kind="outline" icon={ArrowRight}>Register a hospital</Button></article>
+          <article><img src={partnerDoctor} alt="" width="1000" height="560" loading="lazy" /><h3>Doctors</h3><p>Set your own hours, meet patients by video or chat, prescribe and write notes. We check your licence before patients can book you.</p><Button to="/join/doctor" kind="outline" icon={ArrowRight}>Join as a doctor</Button></article>
+          <article><img src={partnerHospital} alt="" width="1000" height="560" loading="lazy" /><h3>Hospitals and clinics</h3><p>List your hospital and its accessible facilities, and approve the doctors who work with you.</p><Button to="/join/hospital" kind="outline" icon={ArrowRight}>Register a hospital</Button></article>
         </div>
       </section>
     </Page>

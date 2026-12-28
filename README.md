@@ -68,3 +68,27 @@ Before real patients use it:
 - `server/`: Express API, MongoDB models and Socket.IO
 - `client/`: React app, built with Vite
 - `e2e/`: browser tests
+
+## Photographs
+
+The photographs in `client/src/photos` come from [Pexels](https://www.pexels.com/license/) and are free to use. They were cropped to fit. The people shown are not MediBridge doctors or patients, and the photos must not suggest that they endorse it.
+
+| File | Original |
+| --- | --- |
+| `hero-doctor.webp` | https://www.pexels.com/photo/19218034/ |
+| `hero-patient.webp` | https://www.pexels.com/photo/8871552/ |
+| `offer-video.webp` | https://www.pexels.com/photo/8376171/ |
+| `offer-chat.webp` | https://www.pexels.com/photo/5711715/ |
+| `offer-medicine.webp` | https://www.pexels.com/photo/8088898/ |
+| `offer-read.webp` | https://www.pexels.com/photo/6281881/ |
+| `partner-doctor.webp` | https://www.pexels.com/photo/19957213/ |
+| `partner-hospital.webp` | https://www.pexels.com/photo/6129507/ |
+| `topic-heart.webp` | https://www.pexels.com/photo/5327865/ |
+| `topic-diabetes.webp` | https://www.pexels.com/photo/19963069/ |
+| `topic-mind.webp` | https://www.pexels.com/photo/14091540/ |
+| `topic-children.webp` | https://www.pexels.com/photo/13437141/ |
+| `topic-older-adults.webp` | https://www.pexels.com/photo/8871552/ |
+| `topic-pregnancy.webp` | https://www.pexels.com/photo/7990621/ |
+| `topic-medicines.webp` | https://www.pexels.com/photo/8088907/ |
+| `topic-hearing-and-sight.webp` | https://www.pexels.com/photo/37012844/ |
+| `topic-everyday-health.webp` | https://www.pexels.com/photo/33624070/ |

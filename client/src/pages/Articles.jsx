@@ -1,28 +1,29 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Markdown from 'react-markdown';
-import { Baby, BookOpen, Brain, Ear, Heart, HeartHandshake, Pencil, PenLine, Pill, SearchX, Sprout, Sun, Trash2, Droplet } from 'lucide-react';
+import { BookOpen, Pencil, PenLine, SearchX, Trash2 } from 'lucide-react';
 import { api, useApi } from '../api.js';
 import { ReadPageButton } from '../comfort.jsx';
 import { useSession } from '../session.jsx';
 import { CATEGORIES, showDate } from '../lib.js';
 import { Button, Empty, Field, FormError, ListInput, Loading, Page, Status, useAct, useForm, useSay } from '../ui.jsx';
 import { Pages, SearchBox, useFilters } from './Directory.jsx';
+import heart from '../photos/topic-heart.webp';
+import diabetes from '../photos/topic-diabetes.webp';
+import mind from '../photos/topic-mind.webp';
+import children from '../photos/topic-children.webp';
+import olderAdults from '../photos/topic-older-adults.webp';
+import pregnancy from '../photos/topic-pregnancy.webp';
+import medicines from '../photos/topic-medicines.webp';
+import hearingAndSight from '../photos/topic-hearing-and-sight.webp';
+import everydayHealth from '../photos/topic-everyday-health.webp';
 
-const ICONS = { Heart, Diabetes: Droplet, Mind: Brain, Children: Baby, 'Older adults': HeartHandshake, Pregnancy: Sprout, Medicines: Pill, 'Hearing and sight': Ear, 'Everyday health': Sun };
+const PHOTOS = {
+  Heart: heart, Diabetes: diabetes, Mind: mind, Children: children, 'Older adults': olderAdults,
+  Pregnancy: pregnancy, Medicines: medicines, 'Hearing and sight': hearingAndSight, 'Everyday health': everydayHealth,
+};
 
-// Each topic has its own arrangement of the arch, so covers are easy to tell apart without photos.
-function Cover({ category }) {
-  const n = Math.max(0, CATEGORIES.indexOf(category));
-  const Icon = ICONS[category] ?? Sun;
-  const at = 80 + (n * 73) % 160;
-  return (
-    <div className={`cover tint-${n % 5}`} aria-hidden="true">
-      <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMax slice">{[130, 98, 66].map((r) => <path key={r} d={`M${at - r} 160V${150 - r * 0.1}a${r} ${r} 0 0 1 ${2 * r} 0V160Z`} />)}</svg>
-      <span style={{ left: `${(at / 320) * 100}%` }}><Icon /></span>
-    </div>
-  );
-}
+const Cover = ({ category }) => <div className="cover"><img src={PHOTOS[category] ?? everydayHealth} alt="" width="1000" height="480" /></div>;
 
 const canWrite = (user) => user?.role === 'admin' || user?.doctor?.status === 'approved' || user?.hospital?.status === 'approved';
 
