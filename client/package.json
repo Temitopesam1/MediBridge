@@ -1,0 +1,21 @@
+{
+  "name": "@medibridge/client",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.8",
+    "socket.io-client": "^4.8.4",
+    "vite": "^8.4.6"
+  }
+}
